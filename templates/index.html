@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Replit Email Sender - Python</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #3776ab;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #3776ab;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #2d5a8b;
+        }
+
+        .message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .files-info {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .python-badge {
+            background: #3776ab;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .optional {
+            color: #666;
+            font-size: 14px;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🐍 Replit Email Sender - Python</h1>
+
+        <div class="info">
+            <strong>🚀 Simple et efficace pour Replit avec Python</strong>
+            <span class="python-badge">MrLeBurkinabe</span>
+        </div>
+
+        <div class="files-info">
+            <strong>📁 Fichiers à configurer :</strong><br>
+            • <code>recipients.txt</code> - Liste des destinataires<br>
+            • <code>template.html</code> - Template de l'email<br>
+            • <code>RESEND_API_KEY</code> - Clé API dans les Secrets
+        </div>
+
+        <form id="emailForm">
+            <div class="form-group">
+                <label>👤 Nom d'affichage (optionnel):</label>
+                <input type="text" id="display_name" placeholder="Votre nom ou entreprise">
+                <div class="optional">Ex: "Mon Entreprise" ou "Jean Dupont"</div>
+            </div>
+
+            <div class="form-group">
+                <label>📤 Email d'envoi (From):</label>
+                <input type="email" id="from" placeholder="votre-email@domaine.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>📝 Sujet de l'email:</label>
+                <input type="text" id="subject" placeholder="Sujet de votre email" required>
+            </div>
+
+            <button type="submit">🚀 Envoyer à tous les destinataires</button>
+        </form>
+
+        <div id="result" class="message" style="display: none;"></div>
+    </div>
+
+    <script>
+        document.getElementById('emailForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const display_name = document.getElementById('display_name').value;
+            const from = document.getElementById('from').value;
+            const subject = document.getElementById('subject').value;
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.textContent = '📤 Envoi en cours...';
+            resultDiv.className = 'message';
+
+            try {
+                const response = await fetch('/send', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({display_name, from, subject})
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    resultDiv.textContent = '✅ ' + data.message;
+                    resultDiv.className = 'message success';
+                    document.getElementById('emailForm').reset();
+                } else {
+                    resultDiv.textContent = '❌ Erreur: ' + data.error;
+                    resultDiv.className = 'message error';
+                }
+            } catch (error) {
+                resultDiv.textContent = '❌ Erreur de connexion au serveur';
+                resultDiv.className = 'message error';
+            }
+        });
+    </script>
+</body>
+
+</html>
